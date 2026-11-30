@@ -1,7 +1,7 @@
 # Mapa das Empresas Anfacer
 
 Site estático (HTML + JS, sem build) com o mapa interativo das empresas associadas à Anfacer.
-Publicado na Vercel em https://mapa-associados-anfacer.vercel.app e embedado no site da Anfacer (Webflow) por iframe com `?embed=1`.
+Publicado no Cloudflare Pages (projeto `mapa-empresas-anfacer`) em https://empresas.anfacer.org.br e embedado no site da Anfacer (Webflow) por iframe com `?embed=1`.
 
 **Cada push na branch `main` publica o site automaticamente.** Não há etapa de build: o que está no repositório é o que vai ao ar.
 
@@ -11,6 +11,7 @@ Publicado na Vercel em https://mapa-associados-anfacer.vercel.app e embedado no 
 |---|---|---|
 | `data.js` | Lista `window.EMPRESAS`: uma linha por empresa | Quase sempre: catálogo, fotos, redes, produtos, contatos, empresa nova |
 | `index.html` | Layout, estilos, lógica do mapa, filtros e popup | Mudanças visuais ou de comportamento |
+| `_redirects` | Esconde do site os arquivos internos (README, CLAUDE.md) no Cloudflare Pages | Ao criar outro arquivo interno |
 | `topo.js` | Contorno simplificado dos estados (reserva caso a API do IBGE falhe) | Nunca |
 
 ## Campos de cada empresa (`data.js`)

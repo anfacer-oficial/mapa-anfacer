@@ -2,13 +2,13 @@
 
 Mapa interativo das empresas associadas à Anfacer, por região, estado e cidade.
 
-- Site: https://mapa-associados-anfacer.vercel.app
-- Embed no Webflow: `https://mapa-associados-anfacer.vercel.app/?embed=1` (esconde o topo verde)
-- Link direto para uma empresa: `https://mapa-associados-anfacer.vercel.app/#empresa=almeida`
+- Site: https://empresas.anfacer.org.br
+- Embed no Webflow: `https://empresas.anfacer.org.br/?embed=1` (esconde o topo verde)
+- Link direto para uma empresa: `https://empresas.anfacer.org.br/#empresa=almeida`
 
 ## Como editar
 
-Cada alteração salva na branch `main` é publicada automaticamente na Vercel em cerca de 1 minuto.
+Cada alteração salva na branch `main` é publicada automaticamente no Cloudflare Pages (projeto `mapa-empresas-anfacer`, na conta Cloudflare da Anfacer) em cerca de 1 minuto.
 
 - **Conteúdo das empresas** (catálogo, fotos, redes sociais, produtos, contatos): arquivo `data.js`.
 - **Layout e comportamento:** arquivo `index.html`.
