@@ -70,6 +70,8 @@
   .state{transition:fill-opacity .2s ease;cursor:pointer;stroke:#fff;stroke-width:1.1;stroke-linejoin:round;vector-effect:non-scaling-stroke}
   .state:hover{fill-opacity:.75}
   .state.dim{fill-opacity:.35}
+  .state.empty{cursor:default}
+  .state.empty:hover{fill-opacity:1}
   .state-sel{fill:none;stroke:var(--ink);stroke-width:1.8;stroke-linejoin:round;pointer-events:none;vector-effect:non-scaling-stroke}
   .mun path{fill:none;stroke:#fff;stroke-opacity:.8;stroke-width:.6;vector-effect:non-scaling-stroke;pointer-events:none}
   .mun path.host{fill-opacity:.35;stroke:#fff;stroke-opacity:1;stroke-width:1;pointer-events:auto;cursor:pointer}
@@ -148,8 +150,9 @@
   .cnt.s-yellow{background:var(--yellow);color:var(--ink)} .cnt.s-red{background:var(--red);color:#fff}
   .fbtn:disabled .cnt{background:#F1F2F4 !important;color:#C3C7CC !important}
   .drawerhead{display:none}
-  .clearf{border:0;background:none;color:var(--blue);font-size:12.5px;cursor:pointer;padding:0;align-self:flex-start;display:none}
-  .clearf.on{display:block}
+  .clearf{display:flex;align-items:center;justify-content:center;gap:8px;height:42px;border:1px solid var(--blue);border-radius:6px;background:#fff;color:var(--blue);font:inherit;font-size:13px;font-weight:600;cursor:pointer;padding:0 14px}
+  .clearf:hover{background:var(--blue-10)}
+  .clearf:disabled{border-color:var(--line);color:var(--faint);background:#fff;cursor:default}
 
   footer.notes{border-top:1px solid var(--line);padding:16px 0 40px;color:var(--muted);font-size:12.5px;line-height:1.6}
 
@@ -293,6 +296,7 @@
     <div class="scrim" id="scrim"></div>
     <aside class="filters" id="filters" aria-label="Filtros">
       <div class="drawerhead"><strong>Filtro</strong><button class="iconbtn" id="fclose" type="button" aria-label="Fechar filtros"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+      <button class="clearf" id="fclear" type="button" disabled><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>Limpar filtros</button>
       <div class="fpanel">
         <p class="flabel">Tipo de produto</p>
         <div class="flist" id="f-tipos"></div>
@@ -301,7 +305,6 @@
         <p class="flabel">Por região</p>
         <div class="flist" id="f-regions"></div>
       </div>
-      <button class="clearf" id="fclear" type="button">Limpar filtros</button>
     </aside>
   </div>
 
@@ -451,7 +454,7 @@ function renderFilters(){
     b.setAttribute('aria-pressed', String(reg===r));
   });
   const active = !!(tipo || sel.type!=='all' || query);
-  document.getElementById('fclear').classList.toggle('on', active);
+  document.getElementById('fclear').disabled = !active;
   document.getElementById('fopen').classList.toggle('on', !!(tipo || sel.type!=='all'));
 }
 
@@ -469,18 +472,19 @@ const featByUF = new Map(fc.features.map(f=>[f.id,f]));
 CITIES.forEach(c=>{ const p=proj([c.lon,c.lat]); c.x=p[0]; c.y=p[1]; });
 
 const perUF = d3.rollup(EMPRESAS.flatMap(a=>ufsOf(a)), v=>v.length, d=>d);
-const stateFill = uf => perUF.get(uf) ? RC[UF_REGION[uf]].t30 : RC[UF_REGION[uf]].t12;
+const EMPTY_FILL = '#E6E8EB', EMPTY_LABEL = '#A3A8AF';   // estados sem empresas: cinza claro, como desativados
+const stateFill = uf => perUF.get(uf) ? RC[UF_REGION[uf]].t30 : EMPTY_FILL;
 
 const gStates = gMap.append('g');
 const gMun = gMap.append('g').attr('class','mun');
 let statePaths = gStates.selectAll('path.state').data(fc.features, d=>d.id).join('path')
-  .attr('class','state').attr('d',path).attr('fill',d=>stateFill(d.id))
-  .on('mousemove',(e,d)=>{ const n=perUF.get(d.id)||0; showTip(e,`<b>${UF_NAME[d.id]}</b><div class="r">${UF_REGION[d.id]} · ${n} ${plural(n,'empresa','empresas')}</div>`); })
+  .attr('class','state').classed('empty',d=>!perUF.get(d.id)).attr('d',path).attr('fill',d=>stateFill(d.id))
+  .on('mousemove',(e,d)=>{ const n=perUF.get(d.id)||0; showTip(e,`<b>${UF_NAME[d.id]}</b><div class="r">${n ? UF_REGION[d.id]+' · '+n+' '+plural(n,'empresa','empresas') : 'Sem empresas'}</div>`); })
   .on('mouseleave',hideTip)
-  .on('click',(e,d)=>{ hideTip(); selectUF(d.id); });
+  .on('click',(e,d)=>{ hideTip(); if(perUF.get(d.id)) selectUF(d.id); });
 const selPath = gMap.append('path').attr('class','state-sel');
 const ufLabels = gMap.selectAll('text.uf-label').data(fc.features.filter(f=>!perUF.get(f.id))).join('text')
-  .attr('class','uf-label').attr('fill',d=>RC[UF_REGION[d.id]].d)
+  .attr('class','uf-label').attr('fill',EMPTY_LABEL)
   .attr('x',d=>path.centroid(d)[0]).attr('y',d=>path.centroid(d)[1]).attr('dy','.35em').text(d=>d.id);
 
 /* Geometria detalhada (IBGE, carregada em tempo real). Sem internet, fica a versão simplificada embutida. */
