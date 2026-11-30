@@ -150,8 +150,9 @@
   .cnt.s-yellow{background:var(--yellow);color:var(--ink)} .cnt.s-red{background:var(--red);color:#fff}
   .fbtn:disabled .cnt{background:#F1F2F4 !important;color:#C3C7CC !important}
   .drawerhead{display:none}
-  .clearf{border:0;background:none;color:var(--blue);font-size:12.5px;cursor:pointer;padding:0;align-self:flex-start;display:none}
-  .clearf.on{display:block}
+  .clearf{display:flex;align-items:center;justify-content:center;gap:8px;height:42px;border:1px solid var(--blue);border-radius:6px;background:#fff;color:var(--blue);font:inherit;font-size:13px;font-weight:600;cursor:pointer;padding:0 14px}
+  .clearf:hover{background:var(--blue-10)}
+  .clearf:disabled{border-color:var(--line);color:var(--faint);background:#fff;cursor:default}
 
   footer.notes{border-top:1px solid var(--line);padding:16px 0 40px;color:var(--muted);font-size:12.5px;line-height:1.6}
 
@@ -295,6 +296,7 @@
     <div class="scrim" id="scrim"></div>
     <aside class="filters" id="filters" aria-label="Filtros">
       <div class="drawerhead"><strong>Filtro</strong><button class="iconbtn" id="fclose" type="button" aria-label="Fechar filtros"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+      <button class="clearf" id="fclear" type="button" disabled><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>Limpar filtros</button>
       <div class="fpanel">
         <p class="flabel">Tipo de produto</p>
         <div class="flist" id="f-tipos"></div>
@@ -303,7 +305,6 @@
         <p class="flabel">Por região</p>
         <div class="flist" id="f-regions"></div>
       </div>
-      <button class="clearf" id="fclear" type="button">Limpar filtros</button>
     </aside>
   </div>
 
@@ -453,7 +454,7 @@ function renderFilters(){
     b.setAttribute('aria-pressed', String(reg===r));
   });
   const active = !!(tipo || sel.type!=='all' || query);
-  document.getElementById('fclear').classList.toggle('on', active);
+  document.getElementById('fclear').disabled = !active;
   document.getElementById('fopen').classList.toggle('on', !!(tipo || sel.type!=='all'));
 }
 
