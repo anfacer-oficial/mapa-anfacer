@@ -1,0 +1,4 @@
+# Arquivos internos do repositório não devem ser abertos no site
+/CLAUDE.md / 301
+/README.md / 301
+/.vercelignore / 301
