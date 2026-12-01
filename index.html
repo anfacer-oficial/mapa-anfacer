@@ -175,6 +175,9 @@
   .social a.wa{color:var(--green)}
   .dlg-tags{display:flex;flex-direction:column;align-items:flex-end;gap:6px;padding-top:10px;margin-right:18px}
   .dlg-photo{margin-top:26px;width:100%;height:200px;object-fit:cover;border-radius:6px;display:block;background:var(--bg)}
+  .dlg-photo.ph{display:grid;place-items:center;color:var(--faint);background:#F2F3F4}
+  .prod.ph{cursor:default}
+  .prod.ph:hover{background:#F2F3F4}
   dl.info{display:grid;grid-template-columns:110px 1fr;gap:12px 16px;margin:24px 0 0;font-size:13px;align-items:center}
   dl.info dt{color:var(--faint);font-size:12px}
   dl.info dd{margin:0;line-height:1.45;word-break:break-word;color:var(--ink)}
@@ -780,6 +783,7 @@ const SOCIAL_URL = {
   facebook: v => /^https?:/.test(v) ? v : 'https://facebook.com/'+v,
   linkedin: v => /^https?:/.test(v) ? v : 'https://www.linkedin.com/company/'+v
 };
+const IMG_ICON = '<svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="8.5" cy="9.5" r="1.8"/><path d="M21 16l-5-5-9 9"/></svg>';   // aparece enquanto a empresa não tem foto ou produtos
 function openModal(id){
   const a = byId.get(id); if(!a) return;
   lastFocus = document.activeElement;
@@ -795,19 +799,20 @@ function openModal(id){
     return `<span class="cert ${c.c}">${c.icon}${c.label}<button class="q" type="button" aria-label="O que é ${c.label}?"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9.5"/><path d="M9.6 9.3a2.5 2.5 0 014.8.9c0 1.7-2.4 2.2-2.4 3.6M12 17h.01" stroke-linecap="round"/></svg></button><span class="tip" role="tooltip">${c.tip}</span></span>`; }).join('');
   const arrow = '<svg class="arr" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M8 7h9v9"/></svg>';
   // no máximo 3 cards: os produtos primeiro; o catálogo entra se sobrar espaço
-  const prods = (a.produtos||[]).slice(0,3).map(p=>`<a class="prod" href="${esc(p.url||a.catalogo||'#')}" target="_blank" rel="noopener"><span class="img" style="${p.imagem?`background-image:url('${esc(p.imagem)}')`:''}"></span>${arrow}<span>Coleção</span><span>${esc(p.titulo||'')}</span><span>${esc(p.subtitulo||'')}</span></a>`);
+  const prods = (a.produtos||[]).slice(0,3).map(p=>`<a class="prod" href="${esc(p.url||a.catalogo||'#')}" target="_blank" rel="noopener"><span class="img" style="${p.imagem?`background-image:url('${esc(p.imagem)}')`:''}">${p.imagem?'':IMG_ICON}</span>${arrow}<span>Coleção</span><span>${esc(p.titulo||'')}</span><span>${esc(p.subtitulo||'')}</span></a>`);
   if(a.catalogo && prods.length<3) prods.push(`<a class="prod" href="${esc(a.catalogo)}" target="_blank" rel="noopener"><span class="img"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 5a2 2 0 012-2h13v16H6a2 2 0 00-2 2V5z"/><path d="M4 19a2 2 0 012-2h13"/></svg></span>${arrow}<span>Catálogo</span><span>completo</span></a>`);
 
+  while(prods.length<3) prods.push(`<span class="prod ph"><span class="img" style="aspect-ratio:4/3;margin-bottom:0">${IMG_ICON}</span></span>`);
   document.getElementById('m-body').innerHTML = `
     <div class="dlg-head">
       <div class="dlg-logo">${logoHTML(a)}</div>
       <div><h3 id="m-name">${esc(a.name)}</h3>${a.grupo && a.grupo!==a.name ? `<p class="grp">${esc(a.grupo)}</p>`:''}${soc?`<div class="social">${soc}</div>`:''}</div>
       <div class="dlg-tags">${tagsHTML(a,true)}</div>
     </div>
-    ${a.foto ? `<img class="dlg-photo" src="${esc(a.foto)}" alt="Fábrica ${esc(a.name)}" onerror="this.remove()">` : ''}
+    ${a.foto ? `<img class="dlg-photo" src="${esc(a.foto)}" alt="Fábrica ${esc(a.name)}" onerror="this.replaceWith(Object.assign(document.createElement('div'),{className:'dlg-photo ph',innerHTML:IMG_ICON}))">` : `<div class="dlg-photo ph">${IMG_ICON}</div>`}
     <dl class="info">${rows.map(([k,v])=>`<dt>${k}</dt><dd>${v}</dd>`).join('')}</dl>
     ${certs ? `<div class="sect"><h4>Certificados</h4><div class="certs">${certs}</div></div>` : ''}
-    ${prods.length ? `<div class="sect"><h4>Produtos</h4><div class="prods">${prods.join('')}</div></div>` : ''}`;
+    <div class="sect"><h4>Produtos</h4><div class="prods">${prods.join('')}</div></div>`;
   document.querySelectorAll('#m-body .cert').forEach(c=>{
     const q=c.querySelector('.q');
     q.addEventListener('click',e=>{ e.stopPropagation(); const on=!c.classList.contains('show'); document.querySelectorAll('#m-body .cert.show').forEach(x=>x.classList.remove('show')); c.classList.toggle('show',on); });
