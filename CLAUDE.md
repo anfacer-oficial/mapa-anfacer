@@ -12,6 +12,7 @@ Publicado no Cloudflare Pages (projeto `mapa-empresas-anfacer`) em https://empre
 | `data.js` | Lista `window.EMPRESAS`: uma linha por empresa | Quase sempre: catálogo, fotos, redes, produtos, contatos, empresa nova |
 | `index.html` | Layout, estilos, lógica do mapa, filtros e popup | Mudanças visuais ou de comportamento |
 | `_redirects` | Esconde do site os arquivos internos (README, CLAUDE.md) no Cloudflare Pages | Ao criar outro arquivo interno |
+| `fotos/` | Fotos de destaque das empresas (`<id>-destaque.jpg`, 800x500) | Ao trocar ou incluir a foto de uma empresa |
 | `topo.js` | Contorno simplificado dos estados (reserva caso a API do IBGE falhe) | Nunca |
 
 ## Campos de cada empresa (`data.js`)
@@ -28,7 +29,7 @@ Publicado no Cloudflare Pages (projeto `mapa-empresas-anfacer`) em https://empre
   "selos": {"porcelanato":true, "sustentavel":false, "psq":true},  // certificados no popup
   "site": "https://...", "email": "...", "tel": "...",
   "logo": "arquivo.jpg",           // nome do arquivo na CDN do Webflow da Anfacer (LOGO_BASE no index.html)
-  "foto": "",                      // URL da foto da fábrica (aparece no popup)
+  "foto": "fotos/almeida-destaque.jpg", // foto da fábrica ou destaque da marca, 800x500, na pasta fotos/ (aparece no popup)
   "social": {"whatsapp":"5519...", "instagram":"@usuario", "facebook":"pagina", "linkedin":"empresa"},
   "produtos": [{"titulo":"Coleção X","subtitulo":"Natureza morta","imagem":"URL","url":"URL"}],  // até 3 aparecem no popup
   "catalogo": "",                  // URL do catálogo completo (vira um card em "Produtos" se houver menos de 3 produtos)

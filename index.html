@@ -816,7 +816,7 @@ function openModal(id){
       <div><h3 id="m-name">${esc(a.name)}</h3>${soc?`<div class="social">${soc}</div>`:''}</div>
       <div class="dlg-tags">${tagsHTML(a,true)}</div>
     </div>
-    ${a.foto ? `<img class="dlg-photo" src="${esc(a.foto)}" alt="Fábrica ${esc(a.name)}" onerror="this.replaceWith(Object.assign(document.createElement('div'),{className:'dlg-photo ph',innerHTML:IMG_ICON}))">` : `<div class="dlg-photo ph">${IMG_ICON}</div>`}
+    ${a.foto ? `<img class="dlg-photo" src="${esc(a.foto)}" alt="Foto de destaque ${esc(a.name)}" onerror="this.replaceWith(Object.assign(document.createElement('div'),{className:'dlg-photo ph',innerHTML:IMG_ICON}))">` : `<div class="dlg-photo ph">${IMG_ICON}</div>`}
     <dl class="info">${rows.map(([k,v])=>`<dt>${k}</dt><dd>${v}</dd>`).join('')}</dl>
     ${certs ? `<div class="sect"><h4>Certificados</h4><div class="certs">${certs}</div></div>` : ''}
     <div class="sect"><h4>Produtos</h4><div class="prods">${prods.join('')}</div></div>`;
