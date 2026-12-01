@@ -163,18 +163,22 @@
   .dialog{background:#fff;border:1px solid var(--blue);border-radius:12px;width:min(620px,100%);max-height:calc(100vh - 40px);overflow:auto;position:relative;padding:30px 30px 28px;box-shadow:0 24px 64px rgba(0,0,0,.25)}
   .close{position:absolute;top:10px;right:10px;width:32px;height:32px;border-radius:6px;border:0;background:none;cursor:pointer;display:grid;place-items:center;color:var(--faint)}
   .close:hover{color:var(--ink);background:var(--bg)}
-  .dlg-head{display:grid;grid-template-columns:140px 1fr auto;gap:28px;align-items:start}
-  .dlg-logo{width:140px;height:90px;border:1px solid var(--line);border-radius:6px;display:grid;place-items:center;overflow:hidden;padding:10px;background:#fff}
-  .dlg-logo img{max-width:100%;max-height:100%;object-fit:contain}
-  .dlg-logo .mono{width:56px;height:56px;font-size:20px}
-  .dlg-head h3{margin:8px 0 0;font-size:34px;font-weight:500;line-height:1.1;color:var(--ink);letter-spacing:-.01em;word-break:break-word}
-  .dlg-head .grp{margin:4px 0 0;color:var(--muted);font-size:13px}
+  .dlg-head{display:grid;grid-template-columns:140px 1fr auto;gap:28px;align-items:stretch}
+  /* o box do logo acompanha a altura do nome + ícones das redes */
+  .dlg-logo{position:relative;width:140px;border:1px solid var(--line);border-radius:6px;display:grid;place-items:center;overflow:hidden;padding:6px;background:#fff}
+  .dlg-logo img{position:absolute;inset:8px;width:calc(100% - 16px);height:calc(100% - 16px);object-fit:contain}
+  .dlg-logo .mono{width:44px;height:44px;font-size:18px}
+  .dlg-head h3{margin:0;font-size:34px;font-weight:500;line-height:1.1;color:var(--ink);letter-spacing:-.01em;word-break:break-word}
   .social{display:flex;gap:6px;margin-top:8px}
   .social a{color:var(--faint);display:grid;place-items:center;width:24px;height:24px}
   .social a:hover{color:var(--ink)}
   .social a.wa{color:var(--green)}
-  .dlg-tags{display:flex;flex-direction:column;align-items:flex-end;gap:6px;padding-top:10px;margin-right:18px}
+  .social span.off{color:var(--faint);display:grid;place-items:center;width:24px;height:24px}
+  .dlg-tags{align-self:start;display:flex;flex-direction:column;align-items:flex-end;gap:6px;padding-top:10px;margin-right:18px}
   .dlg-photo{margin-top:26px;width:100%;height:200px;object-fit:cover;border-radius:6px;display:block;background:var(--bg)}
+  .dlg-photo.ph{display:grid;place-items:center;color:var(--faint);background:#F2F3F4}
+  .prod.ph{cursor:default}
+  .prod.ph:hover{background:#F2F3F4}
   dl.info{display:grid;grid-template-columns:110px 1fr;gap:12px 16px;margin:24px 0 0;font-size:13px;align-items:center}
   dl.info dt{color:var(--faint);font-size:12px}
   dl.info dd{margin:0;line-height:1.45;word-break:break-word;color:var(--ink)}
@@ -193,12 +197,16 @@
   .cert .tip{position:absolute;left:0;bottom:calc(100% + 10px);width:260px;background:var(--ink);color:#fff;font-size:12px;font-weight:400;line-height:1.5;padding:10px 12px;border-radius:8px;box-shadow:0 8px 24px rgba(0,0,0,.2);opacity:0;visibility:hidden;transform:translateY(4px);transition:all .15s;z-index:5}
   .cert .tip::after{content:"";position:absolute;left:var(--arrow,calc(100% - 26px));top:100%;border:6px solid transparent;border-top-color:var(--ink)}
   .cert.show .tip,.cert .q:hover + .tip,.cert .q:focus-visible + .tip{opacity:1;visibility:visible;transform:none}
-  .prods{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:14px}
+  .prods{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+  @media (max-width:480px){ .prods{gap:8px} .prod{font-size:10.5px} }
   .prod{display:block;background:#F2F3F4;border-radius:6px;padding:7px 7px 10px;color:var(--ink);font-size:11.5px;line-height:1.35;position:relative}
   .prod:hover{text-decoration:none;background:#EAECEE}
   .prod .img{width:100%;aspect-ratio:4/3;border-radius:3px;background:#DDE0E3 center/cover no-repeat;margin-bottom:8px;display:grid;place-items:center;color:var(--faint)}
-  .prod .arr{position:absolute;right:8px;bottom:30px}
-  .prod span{display:block;padding-right:16px}
+  .prod .row{display:flex;align-items:center;justify-content:space-between;gap:6px;padding:0 2px 0 0}
+  .prod .row > span{min-width:0;overflow-wrap:anywhere}
+  .prod .row > span > span{display:block}
+  .prod .arr{flex:none}
+  .prod.ph .row{color:var(--faint)}
 
   @media (max-width:1180px){
     .layout{grid-template-columns:minmax(0,1fr) 300px;grid-template-areas:"kpis kpis" "search search" "map map" "list filters"}
@@ -222,8 +230,8 @@
     .maphint{display:none}
     .dialog{padding:24px 18px 20px}
     .dlg-head{grid-template-columns:96px 1fr;gap:16px}
-    .dlg-logo{width:96px;height:64px}
-    .dlg-head h3{font-size:24px;margin-top:2px}
+    .dlg-logo{width:96px}
+    .dlg-head h3{font-size:24px}
     .dlg-tags{grid-column:1 / -1;flex-direction:row;flex-wrap:wrap;align-items:flex-start;padding:0;margin:0}
     dl.info{grid-template-columns:90px 1fr}
     .cert .tip{width:220px}
@@ -779,11 +787,14 @@ const SOCIAL_URL = {
   facebook: v => /^https?:/.test(v) ? v : 'https://facebook.com/'+v,
   linkedin: v => /^https?:/.test(v) ? v : 'https://www.linkedin.com/company/'+v
 };
+const IMG_ICON = '<svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="8.5" cy="9.5" r="1.8"/><path d="M21 16l-5-5-9 9"/></svg>';   // aparece enquanto a empresa não tem foto ou produtos
 function openModal(id){
   const a = byId.get(id); if(!a) return;
   lastFocus = document.activeElement;
-  const soc = Object.entries(a.social||{}).filter(([k,v])=>v && SOCIAL_ICONS[k])
-    .map(([k,v])=>`<a class="${k==='whatsapp'?'wa':''}" href="${esc(SOCIAL_URL[k](v))}" target="_blank" rel="noopener" aria-label="${k}">${SOCIAL_ICONS[k]}</a>`).join('');
+  // os 4 ícones aparecem sempre; sem link ficam cinza e sem clique
+  const soc = Object.keys(SOCIAL_ICONS).map(k=>{ const v=(a.social||{})[k];
+    return v ? `<a class="${k==='whatsapp'?'wa':''}" href="${esc(SOCIAL_URL[k](v))}" target="_blank" rel="noopener" aria-label="${k}">${SOCIAL_ICONS[k]}</a>`
+             : `<span class="off" aria-hidden="true">${SOCIAL_ICONS[k]}</span>`; }).join('');
   const rows = [['Localização', a.locais.map(l=>`${esc(l.city)} / ${l.uf}`).join('<br>')]];
   if(a.marcas.length) rows.push(['Marcas', a.marcas.map(m=>`<span class="otag">${esc(m)}</span>`).join('')]);
   if(a.producao.length) rows.push(['Produção', a.producao.map(m=>`<span class="otag">${esc(m)}</span>`).join('')]);
@@ -793,19 +804,22 @@ function openModal(id){
   const certs = Object.keys(CERTS).filter(k=>a.selos[k]).map(k=>{ const c=CERTS[k];
     return `<span class="cert ${c.c}">${c.icon}${c.label}<button class="q" type="button" aria-label="O que é ${c.label}?"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9.5"/><path d="M9.6 9.3a2.5 2.5 0 014.8.9c0 1.7-2.4 2.2-2.4 3.6M12 17h.01" stroke-linecap="round"/></svg></button><span class="tip" role="tooltip">${c.tip}</span></span>`; }).join('');
   const arrow = '<svg class="arr" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M8 7h9v9"/></svg>';
-  const prods = (a.produtos||[]).map(p=>`<a class="prod" href="${esc(p.url||a.catalogo||'#')}" target="_blank" rel="noopener"><span class="img" style="${p.imagem?`background-image:url('${esc(p.imagem)}')`:''}"></span>${arrow}<span>Coleção</span><span>${esc(p.titulo||'')}</span><span>${esc(p.subtitulo||'')}</span></a>`);
-  if(a.catalogo) prods.push(`<a class="prod" href="${esc(a.catalogo)}" target="_blank" rel="noopener"><span class="img"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 5a2 2 0 012-2h13v16H6a2 2 0 00-2 2V5z"/><path d="M4 19a2 2 0 012-2h13"/></svg></span>${arrow}<span>Catálogo</span><span>completo</span></a>`);
+  // no máximo 3 cards: os produtos primeiro; o catálogo entra se sobrar espaço
+  const prods = (a.produtos||[]).slice(0,3).map(p=>`<a class="prod" href="${esc(p.url||a.catalogo||'#')}" target="_blank" rel="noopener"><span class="img" style="${p.imagem?`background-image:url('${esc(p.imagem)}')`:''}">${p.imagem?'':IMG_ICON}</span><span class="row"><span><span>Coleção</span><span>${esc(p.titulo||'')}</span>${p.subtitulo?`<span>${esc(p.subtitulo)}</span>`:''}</span>${arrow}</span></a>`);
+  if(a.catalogo && prods.length<3) prods.push(`<a class="prod" href="${esc(a.catalogo)}" target="_blank" rel="noopener"><span class="img"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 5a2 2 0 012-2h13v16H6a2 2 0 00-2 2V5z"/><path d="M4 19a2 2 0 012-2h13"/></svg></span><span class="row"><span><span>Catálogo</span><span>completo</span></span>${arrow}</span></a>`);
 
+  // enquanto não há produtos: cards de exemplo com ícone de imagem, sem link
+  while(prods.length<3) prods.push(`<span class="prod ph"><span class="img">${IMG_ICON}</span><span class="row"><span><span>Coleção</span><span>Em breve</span></span>${arrow}</span></span>`);
   document.getElementById('m-body').innerHTML = `
     <div class="dlg-head">
       <div class="dlg-logo">${logoHTML(a)}</div>
-      <div><h3 id="m-name">${esc(a.name)}</h3>${a.grupo && a.grupo!==a.name ? `<p class="grp">${esc(a.grupo)}</p>`:''}${soc?`<div class="social">${soc}</div>`:''}</div>
+      <div><h3 id="m-name">${esc(a.name)}</h3>${soc?`<div class="social">${soc}</div>`:''}</div>
       <div class="dlg-tags">${tagsHTML(a,true)}</div>
     </div>
-    ${a.foto ? `<img class="dlg-photo" src="${esc(a.foto)}" alt="Fábrica ${esc(a.name)}">` : ''}
+    ${a.foto ? `<img class="dlg-photo" src="${esc(a.foto)}" alt="Fábrica ${esc(a.name)}" onerror="this.replaceWith(Object.assign(document.createElement('div'),{className:'dlg-photo ph',innerHTML:IMG_ICON}))">` : `<div class="dlg-photo ph">${IMG_ICON}</div>`}
     <dl class="info">${rows.map(([k,v])=>`<dt>${k}</dt><dd>${v}</dd>`).join('')}</dl>
     ${certs ? `<div class="sect"><h4>Certificados</h4><div class="certs">${certs}</div></div>` : ''}
-    ${prods.length ? `<div class="sect"><h4>Produtos</h4><div class="prods">${prods.join('')}</div></div>` : ''}`;
+    <div class="sect"><h4>Produtos</h4><div class="prods">${prods.join('')}</div></div>`;
   document.querySelectorAll('#m-body .cert').forEach(c=>{
     const q=c.querySelector('.q');
     q.addEventListener('click',e=>{ e.stopPropagation(); const on=!c.classList.contains('show'); document.querySelectorAll('#m-body .cert.show').forEach(x=>x.classList.remove('show')); c.classList.toggle('show',on); });
