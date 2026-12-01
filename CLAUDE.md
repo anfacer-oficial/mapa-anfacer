@@ -13,6 +13,7 @@ Publicado no Cloudflare Pages (projeto `mapa-empresas-anfacer`) em https://empre
 | `index.html` | Layout, estilos, lógica do mapa, filtros e popup | Mudanças visuais ou de comportamento |
 | `_redirects` | Esconde do site os arquivos internos (README, CLAUDE.md) no Cloudflare Pages | Ao criar outro arquivo interno |
 | `fotos/` | Fotos de destaque das empresas (`<id>-destaque.jpg`, 800x500) | Ao trocar ou incluir a foto de uma empresa |
+| `produtos/` | Fotos dos cards de produtos (`<id>-<colecao>.jpg`, 400x300) | Ao incluir ou trocar coleções em destaque |
 | `topo.js` | Contorno simplificado dos estados (reserva caso a API do IBGE falhe) | Nunca |
 
 ## Campos de cada empresa (`data.js`)
@@ -31,13 +32,17 @@ Publicado no Cloudflare Pages (projeto `mapa-empresas-anfacer`) em https://empre
   "logo": "arquivo.jpg",           // nome do arquivo na CDN do Webflow da Anfacer (LOGO_BASE no index.html)
   "foto": "fotos/almeida-destaque.jpg", // foto da fábrica ou destaque da marca, 800x500, na pasta fotos/ (aparece no popup)
   "social": {"whatsapp":"5519...", "instagram":"@usuario", "facebook":"pagina", "linkedin":"empresa"},
-  "produtos": [{"titulo":"Coleção X","subtitulo":"Natureza morta","imagem":"URL","url":"URL"}],  // até 3 aparecem no popup
+  "produtos": [{"titulo":"Coleção X","subtitulo":"Natureza morta","imagem":"produtos/almeida-colecao-x.jpg","url":"URL"}],  // até 3 aparecem no popup
   "catalogo": "",                  // URL do catálogo completo (vira um card em "Produtos" se houver menos de 3 produtos)
   "locais": [{"city":"Santa Gertrudes","uf":"SP","ibge":"3546702","lat":-22.457,"lon":-47.53}]
 }
 ```
 
 Campos vazios simplesmente não aparecem no popup.
+
+### Produtos (cards no popup)
+- `url` aponta sempre para uma **página** do site da empresa, nunca para download de PDF. Preferência: página da coleção/produto > página geral de produtos > página inicial da marca. Se não houver página, deixe sem produtos (aparece "Em breve").
+- `imagem`: foto de ambiente da coleção, salva em `produtos/` (JPG 400x300, recorte 4:3). Não use link direto para a imagem do site da empresa.
 
 ### Adicionar uma cidade nova a uma empresa
 `ibge` é o código do município no IBGE (consulte `https://servicodados.ibge.gov.br/api/v1/localidades/estados/{UF}/municipios`).
