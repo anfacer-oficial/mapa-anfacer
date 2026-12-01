@@ -193,7 +193,8 @@
   .cert .tip{position:absolute;left:0;bottom:calc(100% + 10px);width:260px;background:var(--ink);color:#fff;font-size:12px;font-weight:400;line-height:1.5;padding:10px 12px;border-radius:8px;box-shadow:0 8px 24px rgba(0,0,0,.2);opacity:0;visibility:hidden;transform:translateY(4px);transition:all .15s;z-index:5}
   .cert .tip::after{content:"";position:absolute;left:var(--arrow,calc(100% - 26px));top:100%;border:6px solid transparent;border-top-color:var(--ink)}
   .cert.show .tip,.cert .q:hover + .tip,.cert .q:focus-visible + .tip{opacity:1;visibility:visible;transform:none}
-  .prods{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:14px}
+  .prods{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+  @media (max-width:480px){ .prods{gap:8px} .prod{font-size:10.5px} }
   .prod{display:block;background:#F2F3F4;border-radius:6px;padding:7px 7px 10px;color:var(--ink);font-size:11.5px;line-height:1.35;position:relative}
   .prod:hover{text-decoration:none;background:#EAECEE}
   .prod .img{width:100%;aspect-ratio:4/3;border-radius:3px;background:#DDE0E3 center/cover no-repeat;margin-bottom:8px;display:grid;place-items:center;color:var(--faint)}
@@ -793,8 +794,9 @@ function openModal(id){
   const certs = Object.keys(CERTS).filter(k=>a.selos[k]).map(k=>{ const c=CERTS[k];
     return `<span class="cert ${c.c}">${c.icon}${c.label}<button class="q" type="button" aria-label="O que é ${c.label}?"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9.5"/><path d="M9.6 9.3a2.5 2.5 0 014.8.9c0 1.7-2.4 2.2-2.4 3.6M12 17h.01" stroke-linecap="round"/></svg></button><span class="tip" role="tooltip">${c.tip}</span></span>`; }).join('');
   const arrow = '<svg class="arr" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M8 7h9v9"/></svg>';
-  const prods = (a.produtos||[]).map(p=>`<a class="prod" href="${esc(p.url||a.catalogo||'#')}" target="_blank" rel="noopener"><span class="img" style="${p.imagem?`background-image:url('${esc(p.imagem)}')`:''}"></span>${arrow}<span>Coleção</span><span>${esc(p.titulo||'')}</span><span>${esc(p.subtitulo||'')}</span></a>`);
-  if(a.catalogo) prods.push(`<a class="prod" href="${esc(a.catalogo)}" target="_blank" rel="noopener"><span class="img"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 5a2 2 0 012-2h13v16H6a2 2 0 00-2 2V5z"/><path d="M4 19a2 2 0 012-2h13"/></svg></span>${arrow}<span>Catálogo</span><span>completo</span></a>`);
+  // no máximo 3 cards: os produtos primeiro; o catálogo entra se sobrar espaço
+  const prods = (a.produtos||[]).slice(0,3).map(p=>`<a class="prod" href="${esc(p.url||a.catalogo||'#')}" target="_blank" rel="noopener"><span class="img" style="${p.imagem?`background-image:url('${esc(p.imagem)}')`:''}"></span>${arrow}<span>Coleção</span><span>${esc(p.titulo||'')}</span><span>${esc(p.subtitulo||'')}</span></a>`);
+  if(a.catalogo && prods.length<3) prods.push(`<a class="prod" href="${esc(a.catalogo)}" target="_blank" rel="noopener"><span class="img"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 5a2 2 0 012-2h13v16H6a2 2 0 00-2 2V5z"/><path d="M4 19a2 2 0 012-2h13"/></svg></span>${arrow}<span>Catálogo</span><span>completo</span></a>`);
 
   document.getElementById('m-body').innerHTML = `
     <div class="dlg-head">
@@ -802,7 +804,7 @@ function openModal(id){
       <div><h3 id="m-name">${esc(a.name)}</h3>${a.grupo && a.grupo!==a.name ? `<p class="grp">${esc(a.grupo)}</p>`:''}${soc?`<div class="social">${soc}</div>`:''}</div>
       <div class="dlg-tags">${tagsHTML(a,true)}</div>
     </div>
-    ${a.foto ? `<img class="dlg-photo" src="${esc(a.foto)}" alt="Fábrica ${esc(a.name)}">` : ''}
+    ${a.foto ? `<img class="dlg-photo" src="${esc(a.foto)}" alt="Fábrica ${esc(a.name)}" onerror="this.remove()">` : ''}
     <dl class="info">${rows.map(([k,v])=>`<dt>${k}</dt><dd>${v}</dd>`).join('')}</dl>
     ${certs ? `<div class="sect"><h4>Certificados</h4><div class="certs">${certs}</div></div>` : ''}
     ${prods.length ? `<div class="sect"><h4>Produtos</h4><div class="prods">${prods.join('')}</div></div>` : ''}`;

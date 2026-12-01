@@ -30,8 +30,8 @@ Publicado no Cloudflare Pages (projeto `mapa-empresas-anfacer`) em https://empre
   "logo": "arquivo.jpg",           // nome do arquivo na CDN do Webflow da Anfacer (LOGO_BASE no index.html)
   "foto": "",                      // URL da foto da fábrica (aparece no popup)
   "social": {"whatsapp":"5519...", "instagram":"@usuario", "facebook":"pagina", "linkedin":"empresa"},
-  "produtos": [{"titulo":"Coleção X","subtitulo":"Natureza morta","imagem":"URL","url":"URL"}],
-  "catalogo": "",                  // URL do catálogo completo (vira um card em "Produtos")
+  "produtos": [{"titulo":"Coleção X","subtitulo":"Natureza morta","imagem":"URL","url":"URL"}],  // até 3 aparecem no popup
+  "catalogo": "",                  // URL do catálogo completo (vira um card em "Produtos" se houver menos de 3 produtos)
   "locais": [{"city":"Santa Gertrudes","uf":"SP","ibge":"3546702","lat":-22.457,"lon":-47.53}]
 }
 ```
