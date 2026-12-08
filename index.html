@@ -40,7 +40,7 @@
 
   /* Grade principal */
   .layout{display:grid;grid-template-columns:minmax(0,1fr) 340px 280px;grid-template-areas:"kpis search search" "map list filters";gap:16px 28px;align-items:start;padding-bottom:28px}
-  .kpis{grid-area:kpis;display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+  .kpis{grid-area:kpis;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;min-width:0}
   .searchrow{grid-area:search;display:flex;gap:10px;align-self:start}
   .mapcol{grid-area:map}
   .listpanel{grid-area:list;align-self:stretch;position:relative;min-height:420px}
@@ -210,6 +210,20 @@
   .prod .arr{flex:none}
   .prod.ph .row{color:var(--faint)}
 
+  /* telas médias (notebook): os 3 números ficam compactos para não passar por baixo da busca */
+  @media (min-width:1181px) and (max-width:1440px){
+    .kpis{gap:10px}
+    .kpi{padding:12px 14px;gap:10px;min-width:0}
+    .kpi .ico{width:34px;height:34px}
+    .kpi .ico svg{width:19px;height:19px}
+    .kpi b{font-size:22px}
+    .kpi span{font-size:13.5px}
+    .kpi > span:last-child{white-space:nowrap}
+    .kpi{display:grid;grid-template-columns:auto 1fr;grid-template-rows:auto auto;column-gap:10px;row-gap:2px}
+    .kpi .ico{grid-row:1 / 3}
+    .kpi b{align-self:end}
+    .kpi > span:last-child{align-self:start}
+  }
   @media (max-width:1180px){
     .layout{grid-template-columns:minmax(0,1fr) 300px;grid-template-areas:"kpis kpis" "search search" "map map" "list filters"}
     .listpanel{min-height:560px}
